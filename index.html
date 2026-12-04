@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="id" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0b0f" />
+    <title>Bagas — Full-Stack Developer</title>
+    <meta
+      name="description"
+      content="Portofolio dan CV Bagas, full-stack developer yang membangun antarmuka web cepat dan aksesibel."
+    />
+    <script>
+      // Terapkan tema sebelum paint supaya tidak ada flash.
+      ;(function () {
+        try {
+          var stored = localStorage.getItem('theme')
+          var dark = stored ? stored === 'dark' : true
+          document.documentElement.classList.toggle('dark', dark)
+        } catch (error) {
+          /* localStorage diblokir: pakai default gelap */
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

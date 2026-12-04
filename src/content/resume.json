@@ -1,0 +1,102 @@
+{
+  "basics": {
+    "name": "Bagas",
+    "label": "Full-Stack Developer",
+    "email": "hello@bagas.example.com",
+    "url": "https://bagas.example.com",
+    "summary": "Full-stack developer yang fokus membangun antarmuka React yang cepat, aksesibel, dan mudah dirawat. Terbiasa bekerja dari desain hingga deploy: TypeScript, React, Tailwind, dan API di belakangnya.",
+    "location": {
+      "city": "Jakarta",
+      "countryCode": "ID"
+    },
+    "profiles": [
+      {
+        "network": "GitHub",
+        "username": "bagas",
+        "url": "https://github.com/bagas"
+      },
+      {
+        "network": "LinkedIn",
+        "username": "bagas",
+        "url": "https://linkedin.com/in/bagas"
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "PT Contoh Nusantara",
+      "position": "Frontend Developer",
+      "startDate": "2024-02",
+      "summary": "Membangun dan merawat aplikasi internal berbasis React untuk tim operasional.",
+      "highlights": [
+        "Memindahkan alur input data manual ke aplikasi React, memangkas waktu proses dari 15 menit menjadi 3 menit per entri.",
+        "Menurunkan ukuran bundle awal 38% lewat code splitting dan penghapusan dependensi yang tidak terpakai."
+      ]
+    },
+    {
+      "name": "Studio Contoh",
+      "position": "Web Developer (Magang)",
+      "startDate": "2023-06",
+      "endDate": "2024-01",
+      "summary": "Mengerjakan landing page dan situs profil klien.",
+      "highlights": [
+        "Membangun 6 situs klien dengan skor Lighthouse rata-rata 95+.",
+        "Membuat komponen bersama yang dipakai ulang di seluruh proyek studio."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Universitas Contoh",
+      "area": "Teknik Informatika",
+      "studyType": "S1",
+      "startDate": "2019-08",
+      "endDate": "2023-07"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Frontend",
+      "keywords": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "React Router"
+      ]
+    },
+    {
+      "name": "Backend",
+      "keywords": [
+        "Node.js",
+        "REST API",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "name": "Tooling",
+      "keywords": [
+        "Vite",
+        "Git",
+        "GitHub Actions",
+        "Vitest"
+      ]
+    }
+  ],
+  "certificates": [
+    {
+      "name": "Contoh Sertifikat Web Development",
+      "issuer": "Penyelenggara Contoh",
+      "date": "2025-01"
+    }
+  ],
+  "languages": [
+    {
+      "language": "Indonesia",
+      "fluency": "Bahasa ibu"
+    },
+    {
+      "language": "Inggris",
+      "fluency": "Profesional"
+    }
+  ]
+}

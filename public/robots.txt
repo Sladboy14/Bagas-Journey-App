@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO: ganti domain setelah deploy
+Sitemap: https://bagas.example.com/sitemap.xml
