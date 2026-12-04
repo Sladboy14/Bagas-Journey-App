@@ -21,7 +21,7 @@ src/content/
   site.ts            # nama, domain, email, sosial
 src/app/             # App (rute) + RootLayout (header/footer)
 src/components/      # Seo, ThemeToggle
-src/features/        # home, projects, about, cv, not-found
+src/features/        # home, projects, about, cv, admin, not-found
 src/lib/             # schema zod, format tanggal
 src/styles/          # globals.css: token warna, dark mode, print CSS
 public/              # favicon, robots.txt, _redirects (Netlify)
@@ -33,12 +33,33 @@ Aturan singkat: `content/` hanya data (tanpa import React), `features/` untuk ha
 ## Yang harus diganti sebelum deploy
 
 1. `src/content/resume.json` — nama, email, pengalaman, pendidikan, skill, sertifikat.
-   Data divalidasi zod saat build; data salah = build gagal, bukan halaman rusak.
+   Bisa diisi lewat editor di `/admin` (lihat bagian berikut). Data divalidasi zod saat build;
+   data salah = build gagal, bukan halaman rusak.
 2. `src/content/projects.ts` — ganti 3 proyek contoh dengan proyek nyata + angka hasil.
 3. `src/content/site.ts` — `url` (domain final), email, tautan sosial.
 4. `index.html` — title & description default, `theme-color`.
 5. `public/robots.txt` — ganti URL sitemap.
 6. `public/favicon.svg` — favicon sendiri.
+
+## Editor isi CV (/admin)
+
+Rute `/admin` adalah formulir untuk mengubah `src/content/resume.json` tanpa menyentuh JSON
+secara manual: identitas, ringkasan, pengalaman (+ bullet), pendidikan, keahlian, sertifikat,
+bahasa, termasuk tambah/hapus/urutkan entri.
+
+- **Saat `npm run dev`** tombol "Simpan ke file" mengirim POST ke `/__save-resume`, endpoint
+  kecil dari plugin `resumeWriter()` di `vite.config.ts` (`apply: 'serve'`, jadi tidak ada di
+  build produksi). File ditulis, Vite memuat ulang halaman, perubahan langsung tampil di `/cv`.
+- **Di build produksi** tidak ada server: tombol berubah jadi "Unduh resume.json". Timpa file di
+  `src/content/resume.json`, lalu commit + deploy ulang.
+- Validasi memakai skema zod yang sama dengan build. Isian tidak valid memblokir penyimpanan dan
+  ditampilkan sebagai daftar `path + pesan`; skema tetap jadi benteng terakhir saat build.
+- Draf disimpan di `localStorage` (debounce 500ms), jadi refresh tidak menghapus pekerjaan yang
+  belum disimpan. "Reset" mengembalikan ke isi file yang sedang dipakai.
+- `Muat file` menerima `resume.json` lain (mis. hasil unduhan) sebelum disimpan.
+- Halaman diberi `noindex, nofollow` dan tidak ditautkan dari navigasi utama.
+- Batasannya: `projects.ts` (dipakai halaman proyek + seksi Projects di CV) masih TypeScript,
+  belum masuk editor.
 
 ## CV ke PDF (format ATS)
 
@@ -88,3 +109,5 @@ Setelah live: ganti `site.url`, daftarkan domain, lalu submit sitemap di Google 
 - `zod` ikut ke bundle karena validasi berjalan di browser. Kalau ukuran bundle jadi masalah,
   pindahkan validasi ke script build dan buang import zod dari `src/content/index.ts`.
 - TypeScript 7 menghapus `baseUrl`; alias `@/*` memakai `paths` relatif terhadap `tsconfig.app.json`.
+- Endpoint tulis di `vite.config.ts` hanya hidup di dev server dan tanpa autentikasi. Jangan
+  dijalankan di mesin/port yang terbuka ke jaringan publik.

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Link } from 'react-router'
 import { Seo } from '@/components/Seo'
 import { resume } from '@/content'
 import { projects } from '@/content/projects'
@@ -56,9 +57,14 @@ export default function CvPage() {
               PDF&quot; (A4). Teks tetap bisa dibaca mesin.
             </p>
           </div>
-          <button type="button" onClick={() => window.print()} className="btn-primary">
-            Cetak / Simpan PDF
-          </button>
+          <div className="flex flex-wrap gap-2">
+            <Link to="/admin" className="btn-ghost">
+              Edit isi CV
+            </Link>
+            <button type="button" onClick={() => window.print()} className="btn-primary">
+              Cetak / Simpan PDF
+            </button>
+          </div>
         </div>
 
         <article className="cv-sheet shadow-xl">
