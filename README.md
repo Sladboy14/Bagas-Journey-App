@@ -10,6 +10,10 @@ npm run dev        # http://localhost:5173
 npm run build      # typecheck + build ke dist/
 npm run preview    # cek hasil build di http://localhost:4173
 npm run lint       # oxlint
+npm run test       # Vitest + Testing Library (unit & UI)
+npm run cv:check   # ukur CV: harus 1 halaman A4 (butuh dist/ dari build)
+npm run test:e2e   # Playwright smoke test UI, tema, responsif & auth /admin
+npm run qa         # pipeline lengkap (typecheck, lint, test, build, cv:check, test:e2e)
 ```
 
 ## Struktur
@@ -49,14 +53,18 @@ Rute `/admin` mengedit dua sumber data sekaligus tanpa menyentuh JSON secara man
 bahasa) dan `src/content/projects.json` (slug, judul, ringkasan, stack, pencapaian, isi halaman
 detail, tautan, featured). Satu halaman, tiga tab: **CV**, **Proyek**, **JSON mentah**.
 
-- **Saat `npm run dev`** tombol "Simpan ke file" mengirim satu POST berisi
-  `{ resume, projects }` ke `/__save-content`, endpoint dari plugin `contentWriter()` di
-  `vite.config.ts` (`apply: 'serve'`, jadi tidak ada di build produksi). Dua file ditulis dalam
-  satu request, Vite memuat ulang halaman, perubahan langsung tampil di `/projects`, `/cv`, dan
-  beranda.
-- **Di build produksi** tidak ada server: tombol berubah jadi "Unduh content.json" (satu file
-  berisi `resume` + `projects`). Salin masing-masing ke dua file di `src/content/`, lalu commit
-  dan deploy ulang.
+- **Autentikasi & pemisahan sesi** — `/admin` meminta login admin (`POST /api/auth/login`) dan
+  memisahkan sesi admin dari pengunjung biasa memakai cookie `HttpOnly` bertanda tangan HMAC
+  (`bagas_admin_session`). Salin `.env.example` ke `.env.local` (untuk dev) lalu isi
+  `ADMIN_PASSWORD` (opsional: `ADMIN_USERNAME`, `ADMIN_SESSION_SECRET`).
+- **Saat `npm run dev`** tombol "Simpan ke file" mengirim POST berisi `{ resume, projects }` ke
+  `/api/save-content` (middleware `devAdminApi()` di `vite.config.ts`) yang memverifikasi cookie
+  admin sebelum menulis `src/content/resume.json` dan `src/content/projects.json`.
+- **Di build produksi (Vercel)** fungsi serverless di `api/` menangani `/api/auth/*` dan
+  `/api/save-content`:
+  - Jika `GITHUB_TOKEN` + `GITHUB_REPO` (+ opsional `GITHUB_BRANCH`) diisi di Environment Variables
+    Vercel, "Simpan ke GitHub" membuat satu commit GitHub otomatis untuk kedua file JSON.
+  - Jika tidak diisi, tombol berubah jadi "Unduh content.json" untuk disalin manual.
 - Validasi memakai skema yang sama dengan build (`ResumeSchema`, `ProjectsSchema`); slug wajib
   unik dan berformat URL. Isian tidak valid memblokir penyimpanan dan ditampilkan sebagai daftar
   `path + pesan`.
@@ -74,18 +82,45 @@ detail, tautan, featured). Satu halaman, tiga tab: **CV**, **Proyek**, **JSON me
 Rute `/cv` sengaja dibuat sebagai dokumen ATS, bukan halaman portofolio:
 
 - satu kolom, tanpa foto, ikon, grafik, tabel, atau sidebar
-- heading standar berbahasa Inggris (Professional Summary, Core Skills, Work Experience,
-  Projects, Education, Certifications, Languages); ubah di `sectionTitles` pada `CvPage.tsx`
+- heading standar berbahasa Indonesia (Ringkasan Profesional, Keahlian Utama, Pengalaman Kerja,
+  Proyek, Pendidikan, Sertifikasi, Bahasa); ubah di `sectionTitles` pada `CvPage.tsx`
 - font Arial/Helvetica 10.5pt, teks asli (bisa diparse mesin), tanggal `Feb 2024 - Sekarang`
-- A4, margin 15mm/16mm, hasil cetak terverifikasi 1 halaman (253mm dari 267mm area cetak)
+- A4, margin 15mm/16mm, diukur `npm run cv:check`: 188,4 mm dari 267 mm area cetak (1 halaman)
 - heading tanpa letter-spacing: spasi huruf membuat PDF memecah teks jadi "E D U C AT I O N"
   sehingga parser ATS gagal mengenali seksi
 - `basics.phone` sudah didukung skema; isi di `resume.json` kalau ingin ditampilkan
+- seksi Projects tidak dirender kalau `projects.json` kosong (tidak ada heading menggantung)
 
 Buka `/cv`, klik "Cetak / Simpan PDF", pilih A4. Kalau isi bertambah dan melewati satu halaman,
 padatkan dulu (kurangi bullet proyek) sebelum menambah kertas kedua.
 
-Otomasi berikutnya: script Playwright di CI membuka `/cv` lalu `page.pdf()` -> `public/cv.pdf`.
+### Menjaga CV tetap satu halaman
+
+`npm run cv:check` (Playwright + Chromium/Edge headless) membuka `/cv` dari `dist/`, memaksa lembar
+selebar area cetak (178 mm), mengukur tingginya dalam mm, lalu `page.pdf()` untuk menghitung halaman.
+Keluar dengan kode 1 kalau halaman > 1 atau tinggi > 267 mm.
+
+```bash
+npm run build && npm run cv:check
+npm run cv:check -- --json            # keluaran JSON untuk editor/CI
+CV_ROUTES=/cv,/en/cv npm run cv:check # beberapa rute (dipakai kalau nanti bilingual)
+CV_CHANNEL=chrome npm run cv:check    # kalau Edge tidak terpasang
+```
+
+Batas anggaran (dari 267 mm area cetak, ±6,9 karakter/mm):
+
+| bagian            | batas                                  |
+| ----------------- | -------------------------------------- |
+| ringkasan         | ±400 karakter                          |
+| bullet pengalaman | ±110 karakter, maks 2 per pekerjaan    |
+| proyek            | 3 proyek, 1 bullet masing-masing         |
+| sertifikat/bahasa | maks 2 baris masing-masing              |
+
+Urutan pemadatan kalau melewati batas: margin 15mm -> 13mm, line-height 1,45 -> 1,38, font
+10,5pt -> 10pt, terakhir pangkas konten. Jangan mulai dari font 9pt.
+
+Saat ini `preferCSSPageSize` + `@page` dipakai, jadi ukuran kertas mengikuti CSS, bukan dialog cetak.
+Build dan `cv:check` bisa dijalankan berurutan di CI; PDF tidak disimpan ke repo.
 
 ## Deploy
 
@@ -105,7 +140,6 @@ Setelah live: ganti `site.url`, daftarkan domain, lalu submit sitemap di Google 
 - Prerender tiap rute saat build supaya tag SEO/OG ada di HTML awal, bukan hanya setelah JS jalan.
 - `sitemap.xml` otomatis dari daftar rute.
 - og-image 1200x630 di `public/`.
-- Vitest + Testing Library (render resume -> semua seksi muncul) dan Playwright smoke test.
 - Halaman 404 statis untuk hosting yang tidak mendukung rewrite.
 - Analytics ringan (Plausible/Umami) kalau dibutuhkan.
 
@@ -120,5 +154,6 @@ Setelah live: ganti `site.url`, daftarkan domain, lalu submit sitemap di Google 
 - `projects.json` divalidasi `ProjectsSchema` di `src/content/index.ts`, sama seperti resume: data
   salah menggagalkan build. Slug proyek jadi bagian URL `/projects/<slug>`, jadi mengubahnya
   memutus tautan lama.
-- Endpoint tulis di `vite.config.ts` hanya hidup di dev server dan tanpa autentikasi. Jangan
-  dijalankan di mesin/port yang terbuka ke jaringan publik.
+- Endpoint tulis `/api/save-content` (di dev via `vite.config.ts` maupun di Vercel via `api/`)
+  memvalidasi ulang skema Zod di sisi server dan menolak request tanpa cookie sesi admin yang sah.
+# Bagas-Journey-App

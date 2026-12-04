@@ -1,68 +1,71 @@
-import { fileURLToPath, URL } from 'node:url'
 import { writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
+import { fileURLToPath, URL } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import type { Connect, Plugin } from 'vite'
+import { handleLogin, handleLogout, handleSaveRequest, handleSession } from './api/_lib/handlers.ts'
 
 /**
- * Hanya aktif di `vite dev`: menerima POST dari /admin berisi { resume, projects }
- * lalu menulis src/content/resume.json dan src/content/projects.json.
- * Tidak ada di build produksi (`apply: 'serve'`).
+ * Hanya aktif di `vite dev`: menyediakan endpoint /api/auth/* dan /api/save-content
+ * dengan validasi sesi cookie HttpOnly agar perilaku dev sama dengan Vercel.
  */
-function contentWriter(): Plugin {
+function devAdminApi(): Plugin {
   return {
-    name: 'content-writer',
+    name: 'dev-admin-api',
     apply: 'serve',
     configureServer(server) {
-      const handler: Connect.NextHandleFunction = (req, res, next) => {
-        if (req.method !== 'POST') {
-          next()
-          return
-        }
+      const env = {
+        ...loadEnv(server.config.mode, server.config.root, ''),
+        ...process.env,
+      }
 
-        let body = ''
-        req.on('data', (chunk) => {
-          body += chunk
-        })
-        req.on('end', async () => {
-          try {
-            const data = JSON.parse(body) as { resume?: unknown; projects?: unknown }
-            if (!data.resume || typeof data.resume !== 'object' || !Array.isArray(data.projects)) {
-              res.statusCode = 400
-              res.end('Payload harus berisi resume (objek) dan projects (array)')
-              return
-            }
+      const handleAuthSession: Connect.NextHandleFunction = (req, res) => {
+        handleSession(req, res, 'fs', env)
+      }
 
-            const root = server.config.root
-            await writeFile(
-              resolve(root, 'src/content/resume.json'),
-              `${JSON.stringify(data.resume, null, 2)}\n`,
-              'utf8',
-            )
-            await writeFile(
-              resolve(root, 'src/content/projects.json'),
-              `${JSON.stringify(data.projects, null, 2)}\n`,
-              'utf8',
-            )
+      const handleAuthLogin: Connect.NextHandleFunction = (req, res) => {
+        void handleLogin(req, res, env)
+      }
 
-            res.statusCode = 204
-            res.end()
-          } catch (error) {
-            res.statusCode = 400
-            res.end(error instanceof Error ? error.message : 'Gagal menyimpan')
+      const handleAuthLogout: Connect.NextHandleFunction = (req, res) => {
+        handleLogout(req, res, env)
+      }
+
+      const handleDevSave: Connect.NextHandleFunction = (req, res) => {
+        void handleSaveRequest(req, res, env, async (data) => {
+          const root = server.config.root
+          await writeFile(
+            resolve(root, 'src/content/resume.json'),
+            `${JSON.stringify(data.resume, null, 2)}\n`,
+            'utf8',
+          )
+          await writeFile(
+            resolve(root, 'src/content/projects.json'),
+            `${JSON.stringify(data.projects, null, 2)}\n`,
+            'utf8',
+          )
+          return {
+            status: 200,
+            body: {
+              mode: 'fs',
+              message: 'Tersimpan ke dua file. Halaman dimuat ulang otomatis.',
+            },
           }
         })
       }
 
-      server.middlewares.use('/__save-content', handler)
+      server.middlewares.use('/api/auth/session', handleAuthSession)
+      server.middlewares.use('/api/auth/login', handleAuthLogin)
+      server.middlewares.use('/api/auth/logout', handleAuthLogout)
+      server.middlewares.use('/api/save-content', handleDevSave)
     },
   }
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), contentWriter()],
+  plugins: [react(), tailwindcss(), devAdminApi()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

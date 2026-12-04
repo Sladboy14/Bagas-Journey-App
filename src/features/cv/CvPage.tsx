@@ -4,15 +4,15 @@ import { Seo } from '@/components/Seo'
 import { projects, resume } from '@/content'
 import { formatMonth, formatRangePlain } from '@/lib/format'
 
-// Heading standar yang dikenali parser ATS. Ganti ke Bahasa Indonesia bila perlu.
+// Heading standar berbahasa Indonesia yang dikenali parser ATS.
 const sectionTitles = {
-  summary: 'Professional Summary',
-  skills: 'Core Skills',
-  experience: 'Work Experience',
-  projects: 'Projects',
-  education: 'Education',
-  certificates: 'Certifications',
-  languages: 'Languages',
+  summary: 'Ringkasan Profesional',
+  skills: 'Keahlian Utama',
+  experience: 'Pengalaman Kerja',
+  projects: 'Proyek',
+  education: 'Pendidikan',
+  certificates: 'Sertifikasi',
+  languages: 'Bahasa',
 }
 
 function cleanUrl(url?: string): string {
@@ -50,7 +50,7 @@ export default function CvPage() {
       <div className="print-reset mx-auto w-full max-w-[210mm] px-4 py-8 sm:px-0">
         <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-line bg-elev p-5">
           <div>
-            <h1 className="text-lg font-semibold">CV format ATS</h1>
+            <p className="text-lg font-semibold">CV format ATS</p>
             <p className="mt-1 max-w-xl text-sm text-muted">
               Satu kolom, tanpa foto, ikon, atau grafik. Klik cetak lalu pilih &quot;Simpan sebagai
               PDF&quot; (A4). Teks tetap bisa dibaca mesin.
@@ -108,27 +108,29 @@ export default function CvPage() {
             ))}
           </Section>
 
-          <Section title={sectionTitles.projects}>
-            {projects.map((project) => (
-              <div key={project.slug} className="cv-item">
-                <p className="cv-line">
-                  <strong>{project.title}</strong>
-                  {' | '}
-                  {project.year}
-                  {' | '}
-                  {project.stack.join(', ')}
-                </p>
-                <p>{project.summary}</p>
-                {project.highlights.length > 0 && (
-                  <ul>
-                    {project.highlights.slice(0, 1).map((highlight) => (
-                      <li key={highlight}>{highlight}</li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            ))}
-          </Section>
+          {projects.length > 0 && (
+            <Section title={sectionTitles.projects}>
+              {projects.map((project) => (
+                <div key={project.slug} className="cv-item">
+                  <p className="cv-line">
+                    <strong>{project.title}</strong>
+                    {' | '}
+                    {project.year}
+                    {' | '}
+                    {project.stack.join(', ')}
+                  </p>
+                  <p>{project.summary}</p>
+                  {project.highlights.length > 0 && (
+                    <ul>
+                      {project.highlights.slice(0, 1).map((highlight) => (
+                        <li key={highlight}>{highlight}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              ))}
+            </Section>
+          )}
 
           <Section title={sectionTitles.education}>
             {resume.education.map((item) => (

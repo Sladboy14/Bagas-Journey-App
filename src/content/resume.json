@@ -1,85 +1,47 @@
 {
   "basics": {
-    "name": "Bagas",
-    "label": "Full-Stack Developer",
+    "name": "Bagas Priambodo",
+    "label": "Staff Produksi & Desainer Grafis",
     "email": "bagas.priambodo2202@gmail.com",
+    "phone": "081328124459",
     "url": "https://bagas.example.com",
-    "summary": "Full-stack developer yang fokus membangun antarmuka React yang cepat, aksesibel, dan mudah dirawat. Terbiasa bekerja dari desain hingga deploy: TypeScript, React, Tailwind, dan API di belakangnya.",
+    "summary": "Berpengalaman di bidang produksi apparel, desain grafis, dan pengembangan\nweb. Pernah bekerja sebagai Staff Produksi dan Desainer Grafis di Grazie Indonesia\n(Maret 2025 – Februari 2026), terlibat dalam proses produksi apparel dari sampel\nhingga produk akhir serta berkolaborasi dengan tim desain dan printing untuk\nmenjaga kualitas dan ketepatan produksi.\nSelain itu, memiliki pengalaman magang sebagai Web Programmer di Keewa\nShoes dalam pengembangan, pemeliharaan, dan pengelolaan website toko agar\nstabil, responsif, dan mendukung operasional bisnis",
     "location": {
-      "city": "Jakarta",
+      "city": "Bekasi",
       "countryCode": "ID"
     },
     "profiles": [
       {
-        "network": "GitHub",
-        "username": "bagas",
-        "url": "https://github.com/bagas"
-      },
-      {
         "network": "LinkedIn",
-        "username": "bagas",
-        "url": "https://linkedin.com/in/bagas"
+        "username": "",
+        "url": "https://www.linkedin.com/in/bagasprii"
       }
     ]
   },
   "work": [
     {
-      "name": "PT Contoh Nusantara",
-      "position": "Frontend Developer",
-      "startDate": "2024-02",
-      "summary": "Membangun dan merawat aplikasi internal berbasis React untuk tim operasional.",
-      "highlights": [
-        "Memindahkan alur input data manual ke aplikasi React, memangkas waktu proses dari 15 menit menjadi 3 menit per entri.",
-        "Menurunkan ukuran bundle awal 38% lewat code splitting dan penghapusan dependensi yang tidak terpakai."
-      ]
-    },
-    {
-      "name": "Studio Contoh",
-      "position": "Web Developer (Magang)",
-      "startDate": "2023-06",
-      "endDate": "2024-01",
-      "summary": "Mengerjakan landing page dan situs profil klien.",
-      "highlights": [
-        "Membangun 6 situs klien dengan skor Lighthouse rata-rata 95+.",
-        "Membuat komponen bersama yang dipakai ulang di seluruh proyek studio."
-      ]
+      "name": "Grazie Indonesia",
+      "position": "Staff Produksi & Desainer Grafis",
+      "startDate": "2025-03",
+      "endDate": "2026-02",
+      "summary": "Mendukung proses produksi apparel mulai dari\nsampel hingga produk akhir.\nBerkolaborasi dengan tim desain dan tim printing\nuntuk memastikan kualitas dan estetika produk\nsesuai dengan standar perusahaan.\nMenjaga ketelitian dalam penanganan material,\nakurasi warna, dan detail desain.\nMembantu pengaturan alur dan jadwal produksi\nagar berjalan efisien dan tepat waktu",
+      "highlights": []
     }
   ],
   "education": [
     {
-      "institution": "Universitas Contoh",
-      "area": "Teknik Informatika",
-      "studyType": "S1",
-      "startDate": "2019-08",
-      "endDate": "2023-07"
+      "institution": "Universitas Amikom Yogyakarta",
+      "area": "Manajemen Informatika",
+      "studyType": "D3",
+      "startDate": "2021-08",
+      "endDate": "2024-12",
+      "score": "3.01"
     }
   ],
   "skills": [
     {
-      "name": "Frontend",
-      "keywords": [
-        "React",
-        "TypeScript",
-        "Tailwind CSS",
-        "React Router"
-      ]
-    },
-    {
-      "name": "Backend",
-      "keywords": [
-        "Node.js",
-        "REST API",
-        "PostgreSQL"
-      ]
-    },
-    {
-      "name": "Tooling",
-      "keywords": [
-        "Vite",
-        "Git",
-        "GitHub Actions",
-        "Vitest"
-      ]
+      "name": "Microsoft Office",
+      "keywords": []
     }
   ],
   "certificates": [
