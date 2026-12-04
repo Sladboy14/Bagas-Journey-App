@@ -113,11 +113,81 @@
   }
 }
 
+/* ---------- Dokumen CV (ATS) ---------- */
+/* Selalu hitam di atas putih, seperti kertas: layar = hasil cetak. */
+.cv-sheet {
+  background: #ffffff;
+  color: #111111;
+  font-family: Arial, Helvetica, 'Liberation Sans', sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.4;
+  padding: 15mm 16mm;
+}
+
+@media screen {
+  /* Pratinjau di layar memakai proporsi A4 asli; saat dicetak tinggi mengikuti isi. */
+  .cv-sheet {
+    box-sizing: border-box;
+    min-height: 297mm;
+  }
+}
+
+.cv-sheet h1 {
+  font-size: 19pt;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.cv-sheet .cv-role {
+  margin-top: 2px;
+  font-size: 11pt;
+}
+
+.cv-sheet .cv-contact {
+  margin-top: 5px;
+  font-size: 9.5pt;
+  word-break: break-word;
+}
+
+.cv-sheet h2 {
+  margin-top: 12px;
+  border-bottom: 1px solid #111111;
+  padding-bottom: 2px;
+  font-size: 9.5pt;
+  font-weight: 700;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
+.cv-sheet .cv-item {
+  margin-top: 9px;
+}
+
+.cv-sheet .cv-line strong {
+  font-weight: 700;
+}
+
+.cv-sheet ul {
+  margin-top: 3px;
+  padding-left: 16px;
+  list-style: disc;
+}
+
+.cv-sheet li {
+  margin-top: 1px;
+}
+
+.cv-sheet a {
+  color: #111111;
+  text-decoration: none;
+}
+
 /* ---------- Cetak: rute /cv harus rapi di A4 ---------- */
 @media print {
   @page {
     size: A4;
-    margin: 14mm;
+    margin: 15mm 16mm;
   }
 
   html,
@@ -137,6 +207,20 @@
   }
 
   .print-break-avoid {
+    break-inside: avoid;
+  }
+
+  /* CV: padding pindah ke @page agar tidak dobel, bayangan dibuang. */
+  .cv-sheet {
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .cv-sheet h2 {
+    break-after: avoid;
+  }
+
+  .cv-sheet .cv-item {
     break-inside: avoid;
   }
 

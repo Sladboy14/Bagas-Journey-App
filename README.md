@@ -40,14 +40,23 @@ Aturan singkat: `content/` hanya data (tanpa import React), `features/` untuk ha
 5. `public/robots.txt` — ganti URL sitemap.
 6. `public/favicon.svg` — favicon sendiri.
 
-## CV ke PDF
+## CV ke PDF (format ATS)
 
-Buka `/cv`, klik "Cetak / Simpan PDF", pilih A4. Print CSS sudah menghilangkan navbar/footer,
-memaksa hitam-putih, dan mencegah potongan antar seksi.
+Rute `/cv` sengaja dibuat sebagai dokumen ATS, bukan halaman portofolio:
 
-Kalau hasil cetak browser kurang rapi, langkah berikutnya adalah script Playwright di CI
-yang membuka `/cv` lalu `page.pdf()` -> `public/cv.pdf`. Opsi lain: `@react-pdf/renderer`
-(perlu menulis ulang layout, tidak bisa pakai Tailwind).
+- satu kolom, tanpa foto, ikon, grafik, tabel, atau sidebar
+- heading standar berbahasa Inggris (Professional Summary, Core Skills, Work Experience,
+  Projects, Education, Certifications, Languages); ubah di `sectionTitles` pada `CvPage.tsx`
+- font Arial/Helvetica 10.5pt, teks asli (bisa diparse mesin), tanggal `Feb 2024 - Sekarang`
+- A4, margin 15mm/16mm, hasil cetak terverifikasi 1 halaman (253mm dari 267mm area cetak)
+- heading tanpa letter-spacing: spasi huruf membuat PDF memecah teks jadi "E D U C AT I O N"
+  sehingga parser ATS gagal mengenali seksi
+- `basics.phone` sudah didukung skema; isi di `resume.json` kalau ingin ditampilkan
+
+Buka `/cv`, klik "Cetak / Simpan PDF", pilih A4. Kalau isi bertambah dan melewati satu halaman,
+padatkan dulu (kurangi bullet proyek) sebelum menambah kertas kedua.
+
+Otomasi berikutnya: script Playwright di CI membuka `/cv` lalu `page.pdf()` -> `public/cv.pdf`.
 
 ## Deploy
 

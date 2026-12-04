@@ -7,6 +7,7 @@ export const ResumeSchema = z.object({
     name: z.string().min(1),
     label: z.string().min(1),
     email: z.string().min(3),
+    phone: z.string().optional(),
     url: z.string().optional().default(''),
     summary: z.string().min(1),
     location: z

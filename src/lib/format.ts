@@ -29,3 +29,8 @@ export function formatRange(start?: string, end?: string): string {
 export function cn(...classes: Array<string | false | null | undefined>): string {
   return classes.filter(Boolean).join(' ')
 }
+
+/** Versi ATS: 'Feb 2024 - Sekarang' (hyphen biasa, tanpa karakter khusus). */
+export function formatRangePlain(start?: string, end?: string): string {
+  return `${formatMonth(start)} - ${formatMonth(end)}`
+}
