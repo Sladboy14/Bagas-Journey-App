@@ -17,7 +17,7 @@ npm run lint       # oxlint
 ```
 src/content/
   resume.json        # data CV (schema JSON Resume) -> web, CV, PDF
-  projects.ts        # data proyek (dipakai halaman proyek + CV)
+  projects.json      # data proyek -> /projects, detail, beranda, seksi Projects di CV
   site.ts            # nama, domain, email, sosial
 src/app/             # App (rute) + RootLayout (header/footer)
 src/components/      # Seo, ThemeToggle
@@ -35,31 +35,39 @@ Aturan singkat: `content/` hanya data (tanpa import React), `features/` untuk ha
 1. `src/content/resume.json` — nama, email, pengalaman, pendidikan, skill, sertifikat.
    Bisa diisi lewat editor di `/admin` (lihat bagian berikut). Data divalidasi zod saat build;
    data salah = build gagal, bukan halaman rusak.
-2. `src/content/projects.ts` — ganti 3 proyek contoh dengan proyek nyata + angka hasil.
+2. `src/content/projects.json` — ganti 3 proyek contoh dengan proyek nyata + angka hasil.
+   Bisa juga lewat tab Proyek di `/admin`.
 3. `src/content/site.ts` — `url` (domain final), email, tautan sosial.
 4. `index.html` — title & description default, `theme-color`.
 5. `public/robots.txt` — ganti URL sitemap.
 6. `public/favicon.svg` — favicon sendiri.
 
-## Editor isi CV (/admin)
+## Editor konten (/admin)
 
-Rute `/admin` adalah formulir untuk mengubah `src/content/resume.json` tanpa menyentuh JSON
-secara manual: identitas, ringkasan, pengalaman (+ bullet), pendidikan, keahlian, sertifikat,
-bahasa, termasuk tambah/hapus/urutkan entri.
+Rute `/admin` mengedit dua sumber data sekaligus tanpa menyentuh JSON secara manual:
+`src/content/resume.json` (identitas, ringkasan, pengalaman, pendidikan, keahlian, sertifikat,
+bahasa) dan `src/content/projects.json` (slug, judul, ringkasan, stack, pencapaian, isi halaman
+detail, tautan, featured). Satu halaman, tiga tab: **CV**, **Proyek**, **JSON mentah**.
 
-- **Saat `npm run dev`** tombol "Simpan ke file" mengirim POST ke `/__save-resume`, endpoint
-  kecil dari plugin `resumeWriter()` di `vite.config.ts` (`apply: 'serve'`, jadi tidak ada di
-  build produksi). File ditulis, Vite memuat ulang halaman, perubahan langsung tampil di `/cv`.
-- **Di build produksi** tidak ada server: tombol berubah jadi "Unduh resume.json". Timpa file di
-  `src/content/resume.json`, lalu commit + deploy ulang.
-- Validasi memakai skema zod yang sama dengan build. Isian tidak valid memblokir penyimpanan dan
-  ditampilkan sebagai daftar `path + pesan`; skema tetap jadi benteng terakhir saat build.
-- Draf disimpan di `localStorage` (debounce 500ms), jadi refresh tidak menghapus pekerjaan yang
-  belum disimpan. "Reset" mengembalikan ke isi file yang sedang dipakai.
-- `Muat file` menerima `resume.json` lain (mis. hasil unduhan) sebelum disimpan.
-- Halaman diberi `noindex, nofollow` dan tidak ditautkan dari navigasi utama.
-- Batasannya: `projects.ts` (dipakai halaman proyek + seksi Projects di CV) masih TypeScript,
-  belum masuk editor.
+- **Saat `npm run dev`** tombol "Simpan ke file" mengirim satu POST berisi
+  `{ resume, projects }` ke `/__save-content`, endpoint dari plugin `contentWriter()` di
+  `vite.config.ts` (`apply: 'serve'`, jadi tidak ada di build produksi). Dua file ditulis dalam
+  satu request, Vite memuat ulang halaman, perubahan langsung tampil di `/projects`, `/cv`, dan
+  beranda.
+- **Di build produksi** tidak ada server: tombol berubah jadi "Unduh content.json" (satu file
+  berisi `resume` + `projects`). Salin masing-masing ke dua file di `src/content/`, lalu commit
+  dan deploy ulang.
+- Validasi memakai skema yang sama dengan build (`ResumeSchema`, `ProjectsSchema`); slug wajib
+  unik dan berformat URL. Isian tidak valid memblokir penyimpanan dan ditampilkan sebagai daftar
+  `path + pesan`.
+- Tab **JSON mentah** menampilkan satu dokumen `{ "resume": …, "projects": … }` untuk tempel
+  massal. Tab ini memuat ulang isi form setiap kali dibuka; suntingan baru berlaku setelah
+  "Terapkan", dan JSON rusak ditolak dengan pesan posisi karakter tanpa merusak form.
+- Draf disimpan di `localStorage` (debounce 500ms, kunci `content-editor-draft-v2`), jadi refresh
+  tidak menghapus pekerjaan yang belum disimpan. "Reset" mengembalikan ke isi file yang dipakai.
+- `Muat file` menerima `content.json` hasil unduhan (atau `resume.json` lama). Halaman diberi
+  `noindex, nofollow`, tidak ditautkan dari navigasi utama, dan tidak ikut bundle awal — rutenya
+  `React.lazy` (chunk terpisah ~23 kB).
 
 ## CV ke PDF (format ATS)
 
@@ -109,5 +117,8 @@ Setelah live: ganti `site.url`, daftarkan domain, lalu submit sitemap di Google 
 - `zod` ikut ke bundle karena validasi berjalan di browser. Kalau ukuran bundle jadi masalah,
   pindahkan validasi ke script build dan buang import zod dari `src/content/index.ts`.
 - TypeScript 7 menghapus `baseUrl`; alias `@/*` memakai `paths` relatif terhadap `tsconfig.app.json`.
+- `projects.json` divalidasi `ProjectsSchema` di `src/content/index.ts`, sama seperti resume: data
+  salah menggagalkan build. Slug proyek jadi bagian URL `/projects/<slug>`, jadi mengubahnya
+  memutus tautan lama.
 - Endpoint tulis di `vite.config.ts` hanya hidup di dev server dan tanpa autentikasi. Jangan
   dijalankan di mesin/port yang terbuka ke jaringan publik.

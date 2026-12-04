@@ -1,7 +1,6 @@
 import { Link } from 'react-router'
 import { Seo } from '@/components/Seo'
-import { resume } from '@/content'
-import { projects } from '@/content/projects'
+import { projects, resume } from '@/content'
 
 export default function HomePage() {
   const featured = projects.filter((project) => project.featured).slice(0, 2)

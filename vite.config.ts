@@ -7,12 +7,13 @@ import { defineConfig } from 'vite'
 import type { Connect, Plugin } from 'vite'
 
 /**
- * Hanya aktif di `vite dev`: menerima POST dari /admin dan menulis ulang
- * src/content/resume.json. Tidak ada di build produksi.
+ * Hanya aktif di `vite dev`: menerima POST dari /admin berisi { resume, projects }
+ * lalu menulis src/content/resume.json dan src/content/projects.json.
+ * Tidak ada di build produksi (`apply: 'serve'`).
  */
-function resumeWriter(): Plugin {
+function contentWriter(): Plugin {
   return {
-    name: 'resume-writer',
+    name: 'content-writer',
     apply: 'serve',
     configureServer(server) {
       const handler: Connect.NextHandleFunction = (req, res, next) => {
@@ -27,9 +28,25 @@ function resumeWriter(): Plugin {
         })
         req.on('end', async () => {
           try {
-            const data = JSON.parse(body)
-            const target = resolve(server.config.root, 'src/content/resume.json')
-            await writeFile(target, `${JSON.stringify(data, null, 2)}\n`, 'utf8')
+            const data = JSON.parse(body) as { resume?: unknown; projects?: unknown }
+            if (!data.resume || typeof data.resume !== 'object' || !Array.isArray(data.projects)) {
+              res.statusCode = 400
+              res.end('Payload harus berisi resume (objek) dan projects (array)')
+              return
+            }
+
+            const root = server.config.root
+            await writeFile(
+              resolve(root, 'src/content/resume.json'),
+              `${JSON.stringify(data.resume, null, 2)}\n`,
+              'utf8',
+            )
+            await writeFile(
+              resolve(root, 'src/content/projects.json'),
+              `${JSON.stringify(data.projects, null, 2)}\n`,
+              'utf8',
+            )
+
             res.statusCode = 204
             res.end()
           } catch (error) {
@@ -39,13 +56,13 @@ function resumeWriter(): Plugin {
         })
       }
 
-      server.middlewares.use('/__save-resume', handler)
+      server.middlewares.use('/__save-content', handler)
     },
   }
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), resumeWriter()],
+  plugins: [react(), tailwindcss(), contentWriter()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

@@ -81,3 +81,34 @@ export const ResumeSchema = z.object({
 })
 
 export type Resume = z.infer<typeof ResumeSchema>
+
+const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
+
+export const ProjectSchema = z.object({
+  slug: z
+    .string()
+    .regex(slugPattern, 'Slug hanya huruf kecil, angka, dan tanda hubung (contoh: dashboard-penjualan)'),
+  title: z.string().min(1, 'Judul wajib diisi'),
+  subtitle: z.string().default(''),
+  year: z.string().regex(/^\d{4}$/, 'Tahun harus 4 digit, contoh 2025'),
+  role: z.string().default(''),
+  stack: z.array(z.string()).default([]),
+  summary: z.string().min(1, 'Ringkasan wajib diisi'),
+  highlights: z.array(z.string()).default([]),
+  body: z.array(z.string()).default([]),
+  links: z
+    .object({
+      live: z.string().optional(),
+      repo: z.string().optional(),
+    })
+    .default({}),
+  featured: z.boolean().default(false),
+})
+
+export const ProjectsSchema = z
+  .array(ProjectSchema)
+  .refine((list) => new Set(list.map((item) => item.slug)).size === list.length, {
+    message: 'Slug proyek tidak boleh kembar',
+  })
+
+export type Project = z.infer<typeof ProjectSchema>

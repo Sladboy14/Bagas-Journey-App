@@ -1,8 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { Seo } from '@/components/Seo'
-import { resume } from '@/content'
-import { projects } from '@/content/projects'
+import { projects, resume } from '@/content'
 import { formatMonth, formatRangePlain } from '@/lib/format'
 
 // Heading standar yang dikenali parser ATS. Ganti ke Bahasa Indonesia bila perlu.

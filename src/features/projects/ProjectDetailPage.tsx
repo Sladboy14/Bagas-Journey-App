@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router'
 import { Seo } from '@/components/Seo'
-import { projects } from '@/content/projects'
+import { projects } from '@/content'
 import { site } from '@/content/site'
 
 export default function ProjectDetailPage() {
