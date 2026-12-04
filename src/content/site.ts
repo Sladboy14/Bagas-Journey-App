@@ -6,10 +6,10 @@ export const site = {
   url: 'https://bagas.example.com',
   description:
     'Portofolio dan CV Bagas, full-stack developer yang membangun antarmuka web cepat, aksesibel, dan mudah dirawat.',
-  email: 'hello@bagas.example.com',
-  location: 'Jakarta, Indonesia',
+  email: 'bagas.priambodo2202@gmail.com',
+  location: 'Bekasi, Jawa Barat',
   socials: [
-    { label: 'GitHub', href: 'https://github.com/bagas' },
-    { label: 'LinkedIn', href: 'https://linkedin.com/in/bagas' },
+    { label: 'GitHub', href: 'https://github.com/Sladboy14' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/bagasprii' },
   ],
 } as const

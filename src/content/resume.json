@@ -1,64 +1,19 @@
 {
   "basics": {
-    "name": "Bagas Priambodo",
-    "label": "Staff Produksi & Desainer Grafis",
-    "email": "bagas.priambodo2202@gmail.com",
-    "phone": "081328124459",
-    "url": "https://bagas.example.com",
-    "summary": "Berpengalaman di bidang produksi apparel, desain grafis, dan pengembangan\nweb. Pernah bekerja sebagai Staff Produksi dan Desainer Grafis di Grazie Indonesia\n(Maret 2025 – Februari 2026), terlibat dalam proses produksi apparel dari sampel\nhingga produk akhir serta berkolaborasi dengan tim desain dan printing untuk\nmenjaga kualitas dan ketepatan produksi.\nSelain itu, memiliki pengalaman magang sebagai Web Programmer di Keewa\nShoes dalam pengembangan, pemeliharaan, dan pengelolaan website toko agar\nstabil, responsif, dan mendukung operasional bisnis",
+    "name": "Nama Lengkap",
+    "label": "Jabatan / Posisi yang Dilamar",
+    "email": "Alamat Email",
+    "url": "URL Portofolio / website",
+    "summary": "Isi Ringkasan Profil Professional-mu",
     "location": {
-      "city": "Bekasi",
-      "countryCode": "ID"
+      "city": "KOTA",
+      "countryCode": "Kode Negara"
     },
-    "profiles": [
-      {
-        "network": "LinkedIn",
-        "username": "",
-        "url": "https://www.linkedin.com/in/bagasprii"
-      }
-    ]
+    "profiles": []
   },
-  "work": [
-    {
-      "name": "Grazie Indonesia",
-      "position": "Staff Produksi & Desainer Grafis",
-      "startDate": "2025-03",
-      "endDate": "2026-02",
-      "summary": "Mendukung proses produksi apparel mulai dari\nsampel hingga produk akhir.\nBerkolaborasi dengan tim desain dan tim printing\nuntuk memastikan kualitas dan estetika produk\nsesuai dengan standar perusahaan.\nMenjaga ketelitian dalam penanganan material,\nakurasi warna, dan detail desain.\nMembantu pengaturan alur dan jadwal produksi\nagar berjalan efisien dan tepat waktu",
-      "highlights": []
-    }
-  ],
-  "education": [
-    {
-      "institution": "Universitas Amikom Yogyakarta",
-      "area": "Manajemen Informatika",
-      "studyType": "D3",
-      "startDate": "2021-08",
-      "endDate": "2024-12",
-      "score": "3.01"
-    }
-  ],
-  "skills": [
-    {
-      "name": "Microsoft Office",
-      "keywords": []
-    }
-  ],
-  "certificates": [
-    {
-      "name": "Contoh Sertifikat Web Development",
-      "issuer": "Penyelenggara Contoh",
-      "date": "2025-01"
-    }
-  ],
-  "languages": [
-    {
-      "language": "Indonesia",
-      "fluency": "Bahasa ibu"
-    },
-    {
-      "language": "Inggris",
-      "fluency": "Profesional"
-    }
-  ]
+  "work": [],
+  "education": [],
+  "skills": [],
+  "certificates": [],
+  "languages": []
 }
