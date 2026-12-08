@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router'
 import RootLayout from '@/app/RootLayout'
 import AboutPage from '@/features/about/AboutPage'
+import AdminPage from '@/features/admin/AdminPage'
 import CvPage from '@/features/cv/CvPage'
 import HomePage from '@/features/home/HomePage'
 import NotFoundPage from '@/features/not-found/NotFoundPage'
@@ -16,6 +17,7 @@ export default function App() {
         <Route path="projects/:slug" element={<ProjectDetailPage />} />
         <Route path="about" element={<AboutPage />} />
         <Route path="cv" element={<CvPage />} />
+        <Route path="admin" element={<AdminPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

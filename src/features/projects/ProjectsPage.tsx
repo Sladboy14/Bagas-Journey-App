@@ -1,16 +1,18 @@
 import { Link } from 'react-router'
 import { Seo } from '@/components/Seo'
-import { projects } from '@/content/projects'
-import { site } from '@/content/site'
+import { getProjects } from '@/lib/storage'
+import { getSite } from '@/lib/storage'
 
 export default function ProjectsPage() {
+  const projects = getProjects()
+  const siteData = getSite()
   return (
     <>
       <Seo
-        title={`Proyek — ${site.name}`}
-        description="Daftar proyek yang pernah dikerjakan, lengkap dengan peran, teknologi, dan hasilnya."
-        path="/projects"
-      />
+              title={`Proyek — ${siteData.name}`}
+              description="Daftar proyek yang pernah dikerjakan, lengkap dengan peran, teknologi, dan hasilnya."
+              path="/projects"
+            />
 
       <div className="mx-auto max-w-5xl px-6 py-16 sm:py-20">
         <p className="font-mono text-xs tracking-[0.2em] text-accent uppercase">Arsip</p>

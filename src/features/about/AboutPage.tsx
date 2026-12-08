@@ -1,13 +1,14 @@
 import { Seo } from '@/components/Seo'
-import { resume } from '@/content'
-import { site } from '@/content/site'
+import { getResume, getSite } from '@/lib/storage'
 import { formatRange } from '@/lib/format'
 
 export default function AboutPage() {
+  const resume = getResume()
+  const siteData = getSite()
   return (
     <>
       <Seo
-        title={`Tentang — ${site.name}`}
+        title={`Tentang — ${siteData.name}`}
         description="Latar belakang, pengalaman kerja, pendidikan, dan sertifikasi."
         path="/about"
       />

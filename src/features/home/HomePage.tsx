@@ -1,9 +1,11 @@
 import { Link } from 'react-router'
 import { Seo } from '@/components/Seo'
-import { resume } from '@/content'
-import { projects } from '@/content/projects'
+import { getResume } from '@/lib/storage'
+import { getProjects } from '@/lib/storage'
 
 export default function HomePage() {
+  const resume = getResume()
+  const projects = getProjects()
   const featured = projects.filter((project) => project.featured).slice(0, 2)
   const stats = [
     { label: 'Proyek', value: String(projects.length) },

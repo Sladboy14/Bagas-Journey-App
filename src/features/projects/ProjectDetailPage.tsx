@@ -1,11 +1,13 @@
 import { Link, useParams } from 'react-router'
 import { Seo } from '@/components/Seo'
-import { projects } from '@/content/projects'
-import { site } from '@/content/site'
+import { getProjects } from '@/lib/storage'
+import { getSite } from '@/lib/storage'
 
 export default function ProjectDetailPage() {
   const { slug } = useParams()
+  const projects = getProjects()
   const project = projects.find((item) => item.slug === slug)
+  const siteData = getSite()
 
   if (!project) {
     return (
@@ -24,10 +26,10 @@ export default function ProjectDetailPage() {
   return (
     <>
       <Seo
-        title={`${project.title} — ${site.name}`}
-        description={project.summary}
-        path={`/projects/${project.slug}`}
-      />
+              title={`${project.title} — ${siteData.name}`}
+              description={project.summary}
+              path={`/projects/${project.slug}`}
+            />
 
       <article className="mx-auto max-w-3xl px-6 py-16 sm:py-20">
         <Link to="/projects" className="font-mono text-xs tracking-wider text-muted hover:text-accent">

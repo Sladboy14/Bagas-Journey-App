@@ -1,9 +1,10 @@
 import { Seo } from '@/components/Seo'
-import { resume } from '@/content'
+import { getResume } from '@/lib/storage'
 import { projects } from '@/content/projects'
 import { formatRange } from '@/lib/format'
 
 export default function CvPage() {
+  const resume = getResume()
   const { basics } = resume
   const contact = [basics.email, basics.url, basics.location?.city].filter(Boolean).join(' · ')
 
