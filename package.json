@@ -1,5 +1,5 @@
 {
-  "name": "bagas-journey-project",
+  "name": "apuy-journey-project",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -34,7 +34,7 @@
     "playwright-core": "^1.65.2",
     "tailwindcss": "^4.3.5",
     "typescript": "~7.0.2",
-    "vite": "^8.4.0",
+    "vite": "^8.4.2",
     "vitest": "^5.1.2"
   }
 }

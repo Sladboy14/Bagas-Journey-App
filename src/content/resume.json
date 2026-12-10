@@ -1,19 +1,88 @@
 {
   "basics": {
-    "name": "Nama Lengkap",
-    "label": "Jabatan / Posisi yang Dilamar",
-    "email": "Alamat Email",
-    "url": "URL Portofolio / website",
-    "summary": "Isi Ringkasan Profil Professional-mu",
+    "name": "Ghalfigus Riyadi",
+    "label": "Ringkasan Professional",
+    "email": "ghalvriyadi@gmail.com",
+    "phone": " 085773043856",
+    "url": "",
+    "summary": "Tenaga profesional yang berorientasi pada detail dengan pengalaman lebih dari 1 tahun di bidang \nadministrasi perusahaan dan operasional teknis. Terbukti kompeten dalam mengelola \ndokumentasi keuangan, pembuatan invoice, dan laporan kerja harian dengan akurasi tinggi. \nMemiliki sertifikasi dalam Pemrograman IoT dan Elektronika yang memperkuat kemampuan \nanalisis teknis dan penyelesaian masalah. Berkomitmen pada keunggulan operasional, standar \nkeselamatan kerja, dan efisiensi di lingkungan kerja yang dinamis.",
     "location": {
-      "city": "KOTA",
-      "countryCode": "Kode Negara"
+      "city": "Bekasi",
+      "countryCode": "ID"
     },
     "profiles": []
   },
-  "work": [],
-  "education": [],
-  "skills": [],
-  "certificates": [],
-  "languages": []
+  "work": [
+    {
+      "name": "PT. Oggy Diesel",
+      "position": "Staff Administrasi",
+      "startDate": "2023-08",
+      "endDate": "2024-10",
+      "summary": "",
+      "highlights": [
+        "Mengelola dokumentasi kerja harian dan menyusun invoice keuangan untuk memastikan akurasi proses penagihan.",
+        "Melakukan inspeksi visual dan pengujian kualitas untuk memastikan produk sesuai dengan standar yang ditetapkan.",
+        "Melaporkan kendala teknis dan kerusakan peralatan kepada atasan guna meminimalkan waktu henti operasional (downtime).",
+        "Menjaga kerapian dan kebersihan area kerja untuk mendukung keselamatan serta efisiensi operasional."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "SMKN 1 Kota Bekasi",
+      "area": "TKJ",
+      "studyType": "Teknik Komputer dan Jaringan",
+      "startDate": "2020-06",
+      "endDate": "2023-05"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Administrasi & Keuangan",
+      "keywords": [
+        "Pembuatan Invoice,",
+        "Dokumentasi Harian dan Quality Control."
+      ]
+    },
+    {
+      "name": "TeknisI & IT ",
+      "keywords": [
+        "Pemrograman IoT.",
+        "Embedded Systems (Mikrokontroler).",
+        "Database Cloud dan",
+        "Elektronika."
+      ]
+    },
+    {
+      "name": "Perangkat Lunak",
+      "keywords": [
+        "Microsoft Office (Word, Excel, PowerPoint)."
+      ]
+    },
+    {
+      "name": "Operasional",
+      "keywords": [
+        "Sistem Kerja Shift.",
+        "Pemeliharaan Alat dan Kepatuhan SOP."
+      ]
+    }
+  ],
+  "certificates": [
+    {
+      "name": "Sertifikasi Teknisi Prototipe dan Pemrograman",
+      "issuer": "BBPVP Bekasi",
+      "date": "2025-01"
+    },
+    {
+      "name": "Sertifikasi Kompetensi Teknik Komputer dan Jaringan",
+      "issuer": "SMKN 1 Kota Bekasi",
+      "date": "2023-01"
+    }
+  ],
+  "languages": [
+    {
+      "language": "Bahasa Indonesia (Native)",
+      "fluency": "Bahasa Inggris (Intermediate)"
+    }
+  ]
 }
